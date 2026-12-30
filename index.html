@@ -263,7 +263,7 @@ $('stage').onpointermove=ev=>{if(!pts.has(ev.pointerId))return;pts.set(ev.pointe
   else if(b&&g.d){e.s=Math.max(3,Math.min(120,g.s*Math.hypot(b.x-a.x,b.y-a.y)/g.d));e.r=Math.round(g.r+(Math.atan2(b.y-a.y,b.x-a.x)-g.g)*180/Math.PI)}
   else{e.x=Math.max(0,Math.min(100,g.x+(a.x-g.a.x)/r.width*100));e.y=Math.max(0,Math.min(100,g.y+(a.y-g.a.y)/r.height*100));if(Math.abs(e.x-50)<2)e.x=50;if(Math.abs(e.y-50)<1.5)e.y=50}
   stage();for(const[v,css_]of[[e.x,'left:50%;top:0;bottom:0;width:1px'],[e.y,'top:50%;left:0;right:0;height:1px']])if(v===50){const l=document.createElement('i');l.className='gl';l.style.cssText=css_;$('stage').append(l)}};
-$('stage').onpointerup=$('stage').onpointercancel=ev=>{pts.delete(ev.pointerId);grab();if(!pts.size){commit();timeline();panel();stage()}};
+$('stage').onpointerup=$('stage').onpointercancel=ev=>{if(tab==='Question')return;pts.delete(ev.pointerId);grab();if(!pts.size){commit();timeline();panel();stage()}};
 
 let ac,beat,wait;
 const TUNE={sweet:[[523,659,784,659,587,740,880,740],420,'sine'],party:[[392,392,523,392,659,523,784,659],230,'square'],dreamy:[[330,494,659,494,294,440,587,440],560,'triangle']};
